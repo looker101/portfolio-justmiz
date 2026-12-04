@@ -29,6 +29,29 @@ collections:
           - { name: name, label: Artist name, widget: string }
           - { name: tagline, label: Tagline (under your name), widget: string }
           - { name: bio, label: About me, widget: text }
+          - name: design
+            label: Design (look of the site)
+            widget: object
+            fields:
+              - { name: accentColor, label: Buttons and highlights colour, widget: color }
+              - { name: backgroundColor, label: Background colour, widget: color }
+              - { name: textColor, label: Text colour, widget: color }
+              - { name: headingFont, label: Titles font, widget: select, options: [System, Poppins, Nunito, Playfair Display, Caveat, Bebas Neue, Space Grotesk] }
+              - { name: bodyFont, label: Text font, widget: select, options: [System, Poppins, Nunito, Playfair Display, Caveat, Bebas Neue, Space Grotesk] }
+              - { name: heroImage, label: Big image behind your name (optional), widget: image, required: false }
+              - { name: gallerySize, label: Gallery image size, widget: select, options: [small, medium, large] }
+              - { name: corners, label: Corners, widget: select, options: [square, rounded, very-rounded] }
+              - name: sections
+                label: Page sections (drag to reorder)
+                label_singular: Section
+                widget: list
+                allow_add: false
+                allow_remove: false
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: id, label: Section, widget: hidden }
+                  - { name: title, label: Title, widget: string }
+                  - { name: show, label: Show this section, widget: boolean }
           - name: gallery
             label: Gallery
             label_singular: Artwork

@@ -93,5 +93,37 @@
   "kofiCommissionsUrl": "https://ko-fi.com/justmiz/commissions",
   "description": "Justmiz is a digital artist painting bold, colorful characters. Browse the artwork and order lineart commissions: headshots, chibis and full body.",
   "shareImage": "/images/share.jpg",
-  "noindex": true
+  "noindex": true,
+  "design": {
+    "accentColor": "#d6487a",
+    "backgroundColor": "#17121a",
+    "textColor": "#f6eef3",
+    "headingFont": "System",
+    "bodyFont": "System",
+    "heroImage": "",
+    "gallerySize": "medium",
+    "corners": "rounded",
+    "sections": [
+      {
+        "id": "gallery",
+        "title": "Gallery",
+        "show": true
+      },
+      {
+        "id": "commissions",
+        "title": "Commissions",
+        "show": true
+      },
+      {
+        "id": "how",
+        "title": "How to order",
+        "show": true
+      },
+      {
+        "id": "about",
+        "title": "About",
+        "show": true
+      }
+    ]
+  }
 }

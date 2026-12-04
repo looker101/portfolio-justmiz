@@ -7,6 +7,33 @@ const abs = (path) => (Astro.site ? new URL(path, Astro.site).href : path);
 const canonical = Astro.site ? abs('/') : null;
 const ogImage = abs(site.shareImage ?? site.gallery[0]?.image);
 
+// Opzioni grafiche scelte dal pannello; valori non validi tornano al default
+const design = site.design ?? {};
+const hex = (v, fallback) => (/^#[0-9a-f]{6}$/i.test(v ?? '') ? v : fallback);
+const accent = hex(design.accentColor, '#d6487a');
+const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16));
+const onAccent = 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#17121a' : '#ffffff';
+const fonts = ['Poppins', 'Nunito', 'Playfair Display', 'Caveat', 'Bebas Neue', 'Space Grotesk'];
+const fontStack = (f) => (fonts.includes(f) ? `'${f}', system-ui, sans-serif` : 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif');
+const webFonts = [...new Set([design.headingFont, design.bodyFont])].filter((f) => fonts.includes(f));
+const fontsUrl = webFonts.length
+  ? `https://fonts.googleapis.com/css2?${webFonts.map((f) => `family=${f.replace(/ /g, '+')}`).join('&')}&display=swap`
+  : null;
+const columns = { small: '4 120px', medium: '3 150px', large: '2 260px' }[design.gallerySize] ?? '3 150px';
+const radius = { square: '0px', rounded: '16px', 'very-rounded': '32px' }[design.corners] ?? '16px';
+const theme = [
+  `--accent:${accent}`,
+  `--bg:${hex(design.backgroundColor, '#17121a')}`,
+  `--text:${hex(design.textColor, '#f6eef3')}`,
+  `--on-accent:${onAccent}`,
+  `--radius:${radius}`,
+  `--columns:${columns}`,
+  `--font-body:${fontStack(design.bodyFont)}`,
+  `--font-heading:${fontStack(design.headingFont)}`,
+].join(';');
+const sections = (design.sections ?? []).filter((s) => s.show);
+const heroImage = design.heroImage ? encodeURI(design.heroImage) : null;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -33,7 +60,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" style={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,19 +75,18 @@ const jsonLd = {
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {fontsUrl && <link rel="stylesheet" href={fontsUrl} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <nav class="nav" aria-label="Main">
       <div class="wrap">
         <a class="brand" href="#top">{site.name}</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#commissions">Commissions</a>
-        <a href="#about">About</a>
+        {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
       </div>
     </nav>
     <main id="top">
-      <header class="hero">
+      <header class:list={['hero', { 'has-image': heroImage }]} style={heroImage ? `--hero:url("${heroImage}")` : undefined}>
         <div class="wrap">
           <h1>{site.name}</h1>
           <p>{site.tagline}</p>
@@ -68,8 +94,10 @@ const jsonLd = {
         </div>
       </header>
 
-      <section id="gallery" class="wrap gallery" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">Gallery</h2>
+      {sections.map((section) => {
+        if (section.id === 'gallery') return (
+          <section id="gallery" class="wrap gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">{section.title}</h2>
         <div class="grid">
           {site.gallery.map((item) => (
             <a href={item.image} target="_blank" rel="noopener">
@@ -78,9 +106,10 @@ const jsonLd = {
           ))}
         </div>
       </section>
-
-      <section id="commissions" class="wrap" aria-labelledby="commissions-title">
-        <h2 id="commissions-title">Commissions</h2>
+        );
+        if (section.id === 'commissions') return (
+          <section id="commissions" class="wrap" aria-labelledby="commissions-title">
+        <h2 id="commissions-title">{section.title}</h2>
         <div class="cards">
           {site.commissions.map((c) => (
             <article class="card">
@@ -98,18 +127,20 @@ const jsonLd = {
           <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">See all options and order</a>
         </p>
       </section>
-
-      <section id="how" class="wrap" aria-labelledby="how-title">
-        <h2 id="how-title">How to order</h2>
+        );
+        if (section.id === 'how') return (
+          <section id="how" class="wrap" aria-labelledby="how-title">
+        <h2 id="how-title">{section.title}</h2>
         <ol class="steps">
           {site.steps.map((s) => (
             <li class="card"><h3>{s.title}</h3><p>{s.text}</p></li>
           ))}
         </ol>
       </section>
-
-      <section id="about" class="wrap about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
+        );
+        if (section.id === 'about') return (
+          <section id="about" class="wrap about" aria-labelledby="about-title">
+        <h2 id="about-title">{section.title}</h2>
         <p>{site.bio}</p>
         <ul class="socials">
           {site.socials.map((s) => (
@@ -117,6 +148,9 @@ const jsonLd = {
           ))}
         </ul>
       </section>
+        );
+        return null;
+      })}
     </main>
     <footer>
       <div class="wrap">© {new Date().getFullYear()} {site.name}. All artworks belong to the artist.</div>
