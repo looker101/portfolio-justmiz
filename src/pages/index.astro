@@ -1,0 +1,125 @@
+---
+import site from '../data/site.json';
+import '../styles/global.css';
+
+const title = `${site.name} | Digital character art & commissions`;
+const abs = (path) => (Astro.site ? new URL(path, Astro.site).href : path);
+const canonical = Astro.site ? abs('/') : null;
+const ogImage = abs(site.shareImage ?? site.gallery[0]?.image);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: site.name,
+      jobTitle: 'Digital artist',
+      description: site.description,
+      sameAs: site.socials.map((s) => s.url),
+    },
+    ...site.commissions.map((c) => ({
+      '@type': 'Service',
+      name: c.title,
+      description: c.description,
+      provider: { '@type': 'Person', name: site.name },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'USD',
+        price: c.price.replace(/[^0-9.]/g, ''),
+        url: site.kofiCommissionsUrl,
+      },
+    })),
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="brand" href="#top">{site.name}</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#commissions">Commissions</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+    <main id="top">
+      <header class="hero">
+        <div class="wrap">
+          <h1>{site.name}</h1>
+          <p>{site.tagline}</p>
+          <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a>
+        </div>
+      </header>
+
+      <section id="gallery" class="wrap gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Gallery</h2>
+        <div class="grid">
+          {site.gallery.map((item) => (
+            <a href={item.image} target="_blank" rel="noopener">
+              <img src={item.image} alt={item.alt} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="commissions" class="wrap" aria-labelledby="commissions-title">
+        <h2 id="commissions-title">Commissions</h2>
+        <div class="cards">
+          {site.commissions.map((c) => (
+            <article class="card">
+              <h3>{c.title}</h3>
+              <p class="price">{c.price}</p>
+              <p>{c.description}</p>
+              {site.showSold && <p class="sold">{c.sold} sold</p>}
+            </article>
+          ))}
+        </div>
+        {site.showStats && (
+          <p class="stats">{site.stats.supporters} supporters on Ko-fi</p>
+        )}
+        <p style="margin-top:24px">
+          <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">See all options and order</a>
+        </p>
+      </section>
+
+      <section id="how" class="wrap" aria-labelledby="how-title">
+        <h2 id="how-title">How to order</h2>
+        <ol class="steps">
+          {site.steps.map((s) => (
+            <li class="card"><h3>{s.title}</h3><p>{s.text}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="about" class="wrap about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p>{site.bio}</p>
+        <ul class="socials">
+          {site.socials.map((s) => (
+            <li><a href={s.url} rel="noopener me">{s.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">© {new Date().getFullYear()} {site.name}. All artworks belong to the artist.</div>
+    </footer>
+  </body>
+</html>

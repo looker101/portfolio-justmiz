@@ -1,0 +1,97 @@
+{
+  "noindex": true,
+  "name": "Justmiz",
+  "tagline": "Digital character art & commissions",
+  "bio": "Hi, I'm Justmiz! I draw bold, colorful characters. Tell me about yours and I'll bring it to life.",
+  "kofiUrl": "https://ko-fi.com/justmiz",
+  "kofiCommissionsUrl": "https://ko-fi.com/justmiz/commissions",
+  "description": "Justmiz is a digital artist painting bold, colorful characters. Browse the artwork and order lineart commissions: headshots, chibis and full body.",
+  "socials": [
+    {
+      "label": "Ko-fi",
+      "url": "https://ko-fi.com/justmiz"
+    }
+  ],
+  "showStats": true,
+  "stats": {
+    "supporters": 25
+  },
+  "commissions": [
+    {
+      "title": "Headshots / Half body",
+      "price": "from $6",
+      "description": "Head or half-body portrait of your character, from any angle. Lineart only (no color), with optional add-ons.",
+      "sold": 16
+    },
+    {
+      "title": "Chibis!!",
+      "price": "from $6",
+      "description": "A cute chibi version of your character: full body or head only. Lineart only (no color), with optional add-ons.",
+      "sold": 1
+    },
+    {
+      "title": "Full body",
+      "price": "from $8",
+      "description": "Full-body figure of your character in any pose. Lineart only (no color), with optional add-ons.",
+      "sold": 14
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/images/orange-hair-peace-sign.webp",
+      "alt": "Digital painting of a smiling woman with long flowing orange hair making a peace sign against a blue sky"
+    },
+    {
+      "image": "/images/pink-cat-ears.webp",
+      "alt": "Smiling woman with curly pink hair, cat ears, a pink bow blouse and white gloves"
+    },
+    {
+      "image": "/images/pink-glow-hair.webp",
+      "alt": "Digital painting of a woman with glowing pink and blue wavy hair on a dark background"
+    },
+    {
+      "image": "/images/shattered-mirror.webp",
+      "alt": "Portrait of a black-haired woman reflected in the shards of a shattered mirror"
+    },
+    {
+      "image": "/images/glitch-hero.webp",
+      "alt": "Blonde masked character with blue gloves dissolving into red and orange glitch pixels"
+    },
+    {
+      "image": "/images/floral-cloak.webp",
+      "alt": "Full-body character design with a pale mask, a green and crimson hooded cloak and flowers"
+    },
+    {
+      "image": "/images/red-demon.webp",
+      "alt": "Grinning red-skinned demon with curved horns and dark hair"
+    },
+    {
+      "image": "/images/many-eyes-portrait.webp",
+      "alt": "Surreal portrait with repeated eyes, noses and mouths on a yellow background"
+    },
+    {
+      "image": "/images/cinematic-scene.webp",
+      "alt": "Long-haired man standing in front of a giant shadowy figure with a glowing blue symbol"
+    },
+    {
+      "image": "/images/bandaged-figures.webp",
+      "alt": "Two bandaged horror figures connected by a chain of eyes on a red background"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Pick a commission",
+      "text": "Choose headshot / half body, chibi or full body."
+    },
+    {
+      "title": "Order on Ko-fi",
+      "text": "Open my Ko-fi page, select your option and any add-ons."
+    },
+    {
+      "title": "Describe your character",
+      "text": "Share references, pose and any detail you care about."
+    }
+  ],
+  "shareImage": "/images/share.jpg",
+  "showSold": false
+}
