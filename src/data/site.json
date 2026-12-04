@@ -1,41 +1,7 @@
 {
-  "noindex": true,
   "name": "Justmiz",
-  "tagline": "Digital character art & commissions",
+  "tagline": "Digital character art & commissions MIMMO",
   "bio": "Hi, I'm Justmiz! I draw bold, colorful characters. Tell me about yours and I'll bring it to life.",
-  "kofiUrl": "https://ko-fi.com/justmiz",
-  "kofiCommissionsUrl": "https://ko-fi.com/justmiz/commissions",
-  "description": "Justmiz is a digital artist painting bold, colorful characters. Browse the artwork and order lineart commissions: headshots, chibis and full body.",
-  "socials": [
-    {
-      "label": "Ko-fi",
-      "url": "https://ko-fi.com/justmiz"
-    }
-  ],
-  "showStats": true,
-  "stats": {
-    "supporters": 25
-  },
-  "commissions": [
-    {
-      "title": "Headshots / Half body",
-      "price": "from $6",
-      "description": "Head or half-body portrait of your character, from any angle. Lineart only (no color), with optional add-ons.",
-      "sold": 16
-    },
-    {
-      "title": "Chibis!!",
-      "price": "from $6",
-      "description": "A cute chibi version of your character: full body or head only. Lineart only (no color), with optional add-ons.",
-      "sold": 1
-    },
-    {
-      "title": "Full body",
-      "price": "from $8",
-      "description": "Full-body figure of your character in any pose. Lineart only (no color), with optional add-ons.",
-      "sold": 14
-    }
-  ],
   "gallery": [
     {
       "image": "/images/orange-hair-peace-sign.webp",
@@ -78,6 +44,26 @@
       "alt": "Two bandaged horror figures connected by a chain of eyes on a red background"
     }
   ],
+  "commissions": [
+    {
+      "title": "Headshots / Half body",
+      "price": "from $6",
+      "description": "Head or half-body portrait of your character, from any angle. Lineart only (no color), with optional add-ons.",
+      "sold": 16
+    },
+    {
+      "title": "Chibis!!",
+      "price": "from $6",
+      "description": "A cute chibi version of your character: full body or head only. Lineart only (no color), with optional add-ons.",
+      "sold": 1
+    },
+    {
+      "title": "Full body",
+      "price": "from $8",
+      "description": "Full-body figure of your character in any pose. Lineart only (no color), with optional add-ons.",
+      "sold": 14
+    }
+  ],
   "steps": [
     {
       "title": "Pick a commission",
@@ -92,6 +78,20 @@
       "text": "Share references, pose and any detail you care about."
     }
   ],
+  "socials": [
+    {
+      "label": "Ko-fi",
+      "url": "https://ko-fi.com/justmiz"
+    }
+  ],
+  "showStats": true,
+  "stats": {
+    "supporters": 25
+  },
+  "showSold": false,
+  "kofiUrl": "https://ko-fi.com/justmiz",
+  "kofiCommissionsUrl": "https://ko-fi.com/justmiz/commissions",
+  "description": "Justmiz is a digital artist painting bold, colorful characters. Browse the artwork and order lineart commissions: headshots, chibis and full body.",
   "shareImage": "/images/share.jpg",
-  "showSold": false
+  "noindex": true
 }
