@@ -27,6 +27,7 @@ collections:
         format: json
         fields:
           - { name: name, label: Artist name, widget: string }
+          - { name: heroTitle, label: Big title at the top of the page, widget: string, required: false }
           - { name: tagline, label: Tagline (under your name), widget: string }
           - { name: bio, label: About me, widget: text }
           - { name: seoTitle, label: Title shown on Google and in the browser tab, widget: string }

@@ -88,7 +88,7 @@ const jsonLd = {
     <main id="top">
       <header class:list={['hero', { 'has-image': heroImage }]} style={heroImage ? `--hero:url("${heroImage}")` : undefined}>
         <div class="wrap">
-          <h1>{site.name}</h1>
+          <h1>{site.heroTitle || site.name}</h1>
           <p>{site.tagline}</p>
           <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a>
         </div>
