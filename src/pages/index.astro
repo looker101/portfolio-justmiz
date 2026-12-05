@@ -43,6 +43,7 @@ const jsonLd = {
       jobTitle: 'Digital artist',
       description: site.description,
       sameAs: site.socials.map((s) => s.url),
+      url: abs('/'),
     },
     ...site.commissions.map((c) => ({
       '@type': 'Service',
