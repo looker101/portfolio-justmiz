@@ -61,5 +61,8 @@ section { scroll-margin-top: 56px; }
 .card .sold { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
 .stats { color: var(--muted); margin-top: 20px; }
 .about > p { max-width: 640px; }
+.note { color: var(--muted); margin: 0 0 20px; }
+.faq .card { max-width: 720px; margin-bottom: 12px; }
+.faq .card p { margin: 0; }
 .socials { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
 footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }

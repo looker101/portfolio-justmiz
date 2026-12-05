@@ -2,7 +2,7 @@
 import site from '../data/site.json';
 import '../styles/global.css';
 
-const title = `${site.name} | Digital character art & commissions`;
+const title = site.seoTitle || `${site.name} | Digital character art & commissions`;
 const abs = (path) => (Astro.site ? new URL(path, Astro.site).href : path);
 const canonical = Astro.site ? abs('/') : null;
 const ogImage = abs(site.shareImage ?? site.gallery[0]?.image);
@@ -98,6 +98,7 @@ const jsonLd = {
         if (section.id === 'gallery') return (
           <section id="gallery" class="wrap gallery" aria-labelledby="gallery-title">
         <h2 id="gallery-title">{section.title}</h2>
+        {site.galleryNote && <p class="note">{site.galleryNote}</p>}
         <div class="grid">
           {site.gallery.map((item) => (
             <a href={item.image} target="_blank" rel="noopener">
@@ -137,6 +138,17 @@ const jsonLd = {
           ))}
         </ol>
       </section>
+        );
+        if (section.id === 'faq') return (
+          <section id="faq" class="wrap faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">{section.title}</h2>
+            {(site.faq ?? []).map((f) => (
+              <article class="card">
+                <h3>{f.question}</h3>
+                <p>{f.answer}</p>
+              </article>
+            ))}
+          </section>
         );
         if (section.id === 'about') return (
           <section id="about" class="wrap about" aria-labelledby="about-title">

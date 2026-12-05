@@ -1,7 +1,7 @@
 {
   "name": "Justmiz",
-  "tagline": "Digital character art & commissions",
-  "bio": "Hi, I'm Justmiz! I draw bold, colorful characters. Tell me about yours and I'll bring it to life.",
+  "tagline": "Digital artist. Custom lineart commissions for your characters.",
+  "bio": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters. I take lineart commissions on Ko-fi: headshots and half body portraits, chibis and full body figures. Tell me about your character, share a few references and let's bring it to life.",
   "design": {
     "accentColor": "#d647d5",
     "backgroundColor": "#2d2730",
@@ -25,6 +25,11 @@
       {
         "id": "how",
         "title": "How to order",
+        "show": true
+      },
+      {
+        "id": "faq",
+        "title": "FAQ",
         "show": true
       },
       {
@@ -123,7 +128,35 @@
   "showSold": false,
   "kofiUrl": "https://ko-fi.com/justmiz",
   "kofiCommissionsUrl": "https://ko-fi.com/justmiz/commissions",
-  "description": "Justmiz is a digital artist painting bold, colorful characters. Browse the artwork and order lineart commissions: headshots, chibis and full body.",
+  "description": "Order custom lineart from digital artist Justmiz: headshots and half body, chibis and full body characters. From $6 on Ko-fi.",
   "shareImage": "/images/share.jpg",
-  "noindex": true
+  "noindex": true,
+  "seoTitle": "Justmiz | Lineart Commissions: Headshots, Chibis, Full Body",
+  "galleryNote": "A selection of my full colour artwork. Commissions are currently lineart only.",
+  "faq": [
+    {
+      "question": "What kind of commissions do you offer?",
+      "answer": "Lineart commissions in three formats: headshot or half body, chibi, and full body."
+    },
+    {
+      "question": "Are commissions in colour?",
+      "answer": "No, commissions are lineart only. The coloured pieces in the gallery show my personal style."
+    },
+    {
+      "question": "How much does a commission cost?",
+      "answer": "Headshots, half body and chibis start from $6, full body starts from $8. Add-ons are listed on Ko-fi."
+    },
+    {
+      "question": "How do I order?",
+      "answer": "Open my Ko-fi page, pick a commission and describe your character with references, pose and details."
+    },
+    {
+      "question": "How long does it take, and can I ask for changes?",
+      "answer": "It depends on the piece and on my queue. Message me on Ko-fi before ordering and we will agree on timing and revisions."
+    },
+    {
+      "question": "Can I use the artwork commercially?",
+      "answer": "Please ask me before ordering if you plan any commercial use."
+    }
+  ]
 }

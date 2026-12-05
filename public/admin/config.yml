@@ -29,6 +29,16 @@ collections:
           - { name: name, label: Artist name, widget: string }
           - { name: tagline, label: Tagline (under your name), widget: string }
           - { name: bio, label: About me, widget: text }
+          - { name: seoTitle, label: Title shown on Google and in the browser tab, widget: string }
+          - { name: galleryNote, label: Short line above the gallery, widget: string, required: false }
+          - name: faq
+            label: FAQ (questions and answers)
+            label_singular: Question
+            widget: list
+            summary: '{{fields.question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
           - name: design
             label: Design (look of the site)
             widget: object
