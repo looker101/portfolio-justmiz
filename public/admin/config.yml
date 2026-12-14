@@ -29,7 +29,27 @@ collections:
           - { name: name, label: Artist name, widget: string }
           - { name: heroTitle, label: Big title at the top of the page, widget: string, required: false }
           - { name: tagline, label: Tagline (under your name), widget: string }
-          - { name: bio, label: About me, widget: text }
+          - { name: bio, label: About me (short, on the home page), widget: text }
+          - name: aboutTitle
+            label: About page title
+            widget: string
+            required: false
+          - name: aboutLong
+            label: About page text (leave an empty line between paragraphs)
+            widget: text
+            required: false
+          - name: aboutFacts
+            label: About page quick facts
+            label_singular: Fact
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Text, widget: string }
+          - { name: avatar, label: Your avatar or logo (About page), widget: image, required: false }
+          - { name: aboutSeoTitle, label: About page title on Google, widget: string, required: false }
+          - { name: aboutDescription, label: About page description on Google, widget: text, required: false }
           - { name: seoTitle, label: Title shown on Google and in the browser tab, widget: string }
           - { name: galleryNote, label: Short line above the gallery, widget: string, required: false }
           - name: faq
@@ -63,14 +83,6 @@ collections:
                   - { name: id, label: Section, widget: hidden }
                   - { name: title, label: Title, widget: string }
                   - { name: show, label: Show this section, widget: boolean }
-          - name: gallery
-            label: Gallery
-            label_singular: Artwork
-            widget: list
-            summary: '{{fields.alt}}'
-            fields:
-              - { name: image, label: Image, widget: image }
-              - { name: alt, label: Short description of the image, widget: string }
           - name: commissions
             label: Commissions
             label_singular: Commission
@@ -78,9 +90,24 @@ collections:
             summary: '{{fields.title}} - {{fields.price}}'
             fields:
               - { name: title, label: Title, widget: string }
+              - name: slug
+                label: Page address
+                widget: string
+                required: false
+                hint: 'The end of the page address, e.g. full-body. Changing it breaks links already shared and found on Google.'
+              - { name: pageTitle, label: Big title on its page, widget: string, required: false }
               - { name: price, label: 'Price (e.g. from $6)', widget: string }
-              - { name: description, label: Description, widget: text }
+              - { name: description, label: Short description (home page and Google), widget: text }
+              - { name: details, label: Longer text on its page (empty line = new paragraph), widget: text, required: false }
+              - { name: includes, label: What you get (one item per line), widget: list, required: false }
               - { name: sold, label: Number sold, widget: number, value_type: int, default: 0 }
+              - name: orderUrl
+                label: Order link
+                widget: string
+                required: false
+                hint: 'Where the order button goes. Today your Ko-fi commissions page; it can be any payment link in the future.'
+              - { name: seoTitle, label: Title on Google, widget: string, required: false }
+              - { name: metaDescription, label: Description on Google, widget: text, required: false }
           - name: steps
             label: How to order
             label_singular: Step
@@ -109,3 +136,36 @@ collections:
           - { name: description, label: Description for search engines, widget: text }
           - { name: shareImage, label: Image shown when the link is shared, widget: image }
           - { name: noindex, label: Hide the site from search engines (draft), widget: boolean }
+
+  - name: art
+    label: Artworks
+    label_singular: Artwork
+    description: One page for each artwork. The text helps people find you on Google and AI assistants.
+    folder: src/content/art
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{slug}}'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: image, label: Image, widget: image }
+      - name: alt
+        label: What the image shows
+        widget: string
+        hint: 'Describe what you see in one sentence, e.g. "Grinning red demon with curved horns". Used by blind users and Google.'
+      - name: description
+        label: Short description for Google (1-2 sentences)
+        widget: text
+      - { name: character, label: Character name (if fan art or OC), widget: string, required: false }
+      - { name: series, label: 'Anime, game or series (if fan art)', widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: featured, label: Show on the home page, widget: boolean, default: true }
+      - { name: order, label: Position (lower number = shown first), widget: number, value_type: int, default: 100 }
+      - name: body
+        label: The story of this piece
+        widget: markdown
+        required: false
+        hint: 'A few lines: who the character is, the idea, colours, what you enjoyed drawing.'
