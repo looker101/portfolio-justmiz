@@ -1,8 +1,8 @@
 ---
-title: Neon Glow
+title: "Neon Glow"
 image: /images/pink-glow-hair.webp
-alt: Digital painting of a woman with glowing pink and blue wavy hair looking over her shoulder on a dark background with rainbow light flares
-description: Moody full colour digital painting by Justmiz of a woman with glowing pink and blue hair on a dark background.
+alt: "Digital painting of a woman with glowing pink and blue wavy hair looking over her shoulder on a dark background with rainbow light flares"
+description: "Moody full colour digital painting by Justmiz of a woman with glowing pink and blue hair on a dark background."
 character:
 series:
 tags: [portrait, neon, glow, full colour, digital painting]

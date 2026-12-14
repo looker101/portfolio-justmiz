@@ -1,8 +1,8 @@
 ---
-title: Glitch
+title: "Glitch"
 image: /images/glitch-hero.webp
-alt: Blonde masked heroine with a blue mask and blue gloves, eyes closed, as her face dissolves into red and orange glitch pixels
-description: Full colour digital painting by Justmiz of a masked blonde heroine whose face breaks apart into glitch pixels.
+alt: "Blonde masked heroine with a blue mask and blue gloves, eyes closed, as her face dissolves into red and orange glitch pixels"
+description: "Full colour digital painting by Justmiz of a masked blonde heroine whose face breaks apart into glitch pixels."
 character:
 series:
 tags: [superhero, glitch, character art, full colour, digital painting]

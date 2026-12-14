@@ -1,8 +1,8 @@
 ---
-title: Red Demon
+title: "Red Demon"
 image: /images/red-demon.webp
-alt: Grinning red-skinned demon with curved horns, dark hair, yellow eyes and sharp teeth, splattered with blood
-description: Full colour horror illustration by Justmiz of a grinning red demon with curved horns and sharp teeth.
+alt: "Grinning red-skinned demon with curved horns, dark hair, yellow eyes and sharp teeth, splattered with blood"
+description: "Full colour horror illustration by Justmiz of a grinning red demon with curved horns and sharp teeth."
 character:
 series:
 tags: [demon, horror, character art, full colour, digital painting]

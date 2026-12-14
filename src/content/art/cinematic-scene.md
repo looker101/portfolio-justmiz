@@ -1,8 +1,8 @@
 ---
-title: The Shadow Behind
+title: "The Shadow Behind"
 image: /images/cinematic-scene.webp
-alt: Long-haired man in an open orange and black robe standing in front of a giant blurred shadow figure with glowing blue markings
-description: Cinematic full colour illustration by Justmiz of a long-haired man standing before a giant shadow with glowing blue markings.
+alt: "Long-haired man in an open orange and black robe standing in front of a giant blurred shadow figure with glowing blue markings"
+description: "Cinematic full colour illustration by Justmiz of a long-haired man standing before a giant shadow with glowing blue markings."
 character:
 series:
 tags: [cinematic, character art, full colour, digital painting]

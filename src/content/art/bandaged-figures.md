@@ -1,8 +1,8 @@
 ---
-title: Chain of Eyes
+title: "Chain of Eyes"
 image: /images/bandaged-figures.webp
-alt: Two bandaged horror figures linked by a chain of eyes on a red halftone background with a neon yellow frame
-description: Horror illustration by Justmiz of two bandaged figures linked by a chain of eyes, on a red halftone background.
+alt: "Two bandaged horror figures linked by a chain of eyes on a red halftone background with a neon yellow frame"
+description: "Horror illustration by Justmiz of two bandaged figures linked by a chain of eyes, on a red halftone background."
 character:
 series:
 tags: [horror, surreal, full colour, digital painting]

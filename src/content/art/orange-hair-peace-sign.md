@@ -1,8 +1,8 @@
 ---
-title: Summer Peace Sign
+title: "Summer Peace Sign"
 image: /images/orange-hair-peace-sign.webp
-alt: Digital painting of a smiling woman with long wind-blown orange hair, a green bikini top and green nails, making a peace sign against a bright blue sky
-description: A sunny full colour digital painting by Justmiz of an orange-haired girl throwing a peace sign under a blue summer sky.
+alt: "Digital painting of a smiling woman with long wind-blown orange hair, a green bikini top and green nails, making a peace sign against a bright blue sky"
+description: "A sunny full colour digital painting by Justmiz of an orange-haired girl throwing a peace sign under a blue summer sky."
 character:
 series:
 tags: [portrait, summer, full colour, digital painting]

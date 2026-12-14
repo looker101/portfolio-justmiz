@@ -1,8 +1,8 @@
 ---
-title: Many Faces
+title: "Many Faces"
 image: /images/many-eyes-portrait.webp
-alt: Surreal portrait of a green-haired girl whose face repeats in overlapping eyes, noses and mouths, on a grainy yellow background
-description: Surreal full colour portrait by Justmiz of a green-haired girl with a face that repeats in overlapping layers.
+alt: "Surreal portrait of a green-haired girl whose face repeats in overlapping eyes, noses and mouths, on a grainy yellow background"
+description: "Surreal full colour portrait by Justmiz of a green-haired girl with a face that repeats in overlapping layers."
 character:
 series:
 tags: [surreal, portrait, full colour, digital painting]

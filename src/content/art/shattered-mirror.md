@@ -1,8 +1,8 @@
 ---
-title: Shattered Mirror
+title: "Shattered Mirror"
 image: /images/shattered-mirror.webp
-alt: Portrait of a black-haired woman with blue eyes reflected many times in the shards of a broken mirror, on a yellow background
-description: Surreal portrait by Justmiz of a black-haired woman broken into many reflections in a shattered mirror.
+alt: "Portrait of a black-haired woman with blue eyes reflected many times in the shards of a broken mirror, on a yellow background"
+description: "Surreal portrait by Justmiz of a black-haired woman broken into many reflections in a shattered mirror."
 character:
 series:
 tags: [surreal, portrait, mirror, full colour, digital painting]

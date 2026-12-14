@@ -1,8 +1,8 @@
 ---
-title: Pink Cat Ears
+title: "Pink Cat Ears"
 image: /images/pink-cat-ears.webp
-alt: Portrait of a smiling girl with big curly pink hair, pink cat ears, a pink bow blouse and white gloves, with orange sparkles on a light blue background
-description: Playful half body portrait by Justmiz of a girl with curly pink hair and cat ears, raising a gloved fist, in full colour.
+alt: "Portrait of a smiling girl with big curly pink hair, pink cat ears, a pink bow blouse and white gloves, with orange sparkles on a light blue background"
+description: "Playful half body portrait by Justmiz of a girl with curly pink hair and cat ears, raising a gloved fist, in full colour."
 character:
 series:
 tags: [half body, portrait, cute, full colour, digital painting]

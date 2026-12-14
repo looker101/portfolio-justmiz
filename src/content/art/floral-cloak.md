@@ -1,8 +1,8 @@
 ---
-title: Floral Cloak
+title: "Floral Cloak"
 image: /images/floral-cloak.webp
-alt: Full body character design of a figure with a pale mask-like face, a green and crimson hooded cloak, a bouquet of roses on the chest and a fanged creature on the shoulder
-description: Dark fantasy full body character design by Justmiz: a masked figure in a green and crimson cloak with roses and a fanged creature.
+alt: "Full body character design of a figure with a pale mask-like face, a green and crimson hooded cloak, a bouquet of roses on the chest and a fanged creature on the shoulder"
+description: "Dark fantasy full body character design by Justmiz: a masked figure in a green and crimson cloak with roses and a fanged creature."
 character:
 series:
 tags: [full body, character design, dark fantasy, horror, full colour]
