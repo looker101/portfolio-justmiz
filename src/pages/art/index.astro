@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import { byOrder, urls } from '../../lib/seo.js';
+
+const { abs } = urls(Astro.site);
+const art = (await getCollection('art')).sort(byOrder);
+const title = site.artTitle || `Art gallery | ${site.name}`;
+const description =
+  site.artDescription || `Full colour digital paintings and character art by ${site.name}: portraits, horror, surreal and fantasy pieces.`;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path="/art/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Art', path: '/art/' }]}
+  page={{
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: art.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/art/${a.id}/`), name: a.data.title })),
+    },
+  }}
+>
+  <section class="wrap gallery">
+    <h1>{site.artHeading || 'Art gallery'}</h1>
+    {site.galleryNote && <p class="note">{site.galleryNote}</p>}
+    <div class="grid">
+      {art.map((a, i) => (
+        <a href={`/art/${a.id}/`} class="tile">
+          <img src={a.data.image} alt={a.data.alt} loading={i < 3 ? 'eager' : 'lazy'} />
+          <span>{a.data.title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

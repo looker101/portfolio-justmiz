@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import { byOrder, urls } from '../../lib/seo.js';
+
+export async function getStaticPaths() {
+  const art = (await getCollection('art')).sort(byOrder);
+  return art.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, prev: art[i - 1], next: art[i + 1] },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const { abs, personId } = urls(Astro.site);
+const path = `/art/${entry.id}/`;
+const tags = d.tags ?? [];
+const keywords = [d.character, d.series, ...tags].filter(Boolean);
+const commissions = site.commissions.filter((c) => c.slug);
+
+const artwork = {
+  '@type': 'VisualArtwork',
+  '@id': abs(`${path}#artwork`),
+  name: d.title,
+  description: d.description,
+  url: abs(path),
+  creator: { '@id': personId },
+  artform: 'Digital painting',
+  artMedium: 'Digital',
+  image: {
+    '@type': 'ImageObject',
+    contentUrl: abs(d.image),
+    caption: d.alt,
+    creator: { '@id': personId },
+    creditText: site.name,
+    copyrightNotice: `© ${site.name}`,
+  },
+  ...(keywords.length ? { keywords: keywords.join(', ') } : {}),
+  ...(d.character ? { about: { '@type': 'Thing', name: d.character } } : {}),
+};
+---
+<BaseLayout
+  title={`${d.title} | Digital art by ${site.name}`}
+  description={d.description}
+  path={path}
+  image={d.image}
+  breadcrumbs={[{ name: 'Art', path: '/art/' }, { name: d.title, path }]}
+  page={{ mainEntity: { '@id': artwork['@id'] } }}
+  graph={[artwork]}
+>
+  <article class="wrap artwork">
+    <h1>{d.title}</h1>
+    <figure>
+      <img src={d.image} alt={d.alt} fetchpriority="high" decoding="async" />
+      <figcaption>{d.alt}</figcaption>
+    </figure>
+
+    <div class="artwork-body">
+      <div class="prose"><Content /></div>
+      <dl class="facts card">
+        <dt>Artist</dt><dd><a href="/about/">{site.name}</a></dd>
+        <dt>Medium</dt><dd>Digital painting, full colour</dd>
+        {d.character && <><dt>Character</dt><dd>{d.character}</dd></>}
+        {d.series && <><dt>From</dt><dd>{d.series}</dd></>}
+        {tags.length > 0 && <><dt>Tags</dt><dd>{tags.join(', ')}</dd></>}
+      </dl>
+    </div>
+
+    <aside class="card cta">
+      <h2>Want your own character drawn?</h2>
+      <p>My commissions are lineart only (no colour). Pick a format:</p>
+      <ul>
+        {commissions.map((c) => (
+          <li><a href={`/commissions/${c.slug}/`}>{c.title}</a> <span class="price-inline">{c.price}</span></li>
+        ))}
+      </ul>
+      <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order on Ko-fi</a>
+    </aside>
+
+    <nav class="pager" aria-label="More artworks">
+      {prev ? <a href={`/art/${prev.id}/`}>← {prev.data.title}</a> : <span />}
+      <a href="/art/">All artworks</a>
+      {next ? <a href={`/art/${next.id}/`}>{next.data.title} →</a> : <span />}
+    </nav>
+  </article>
+</BaseLayout>

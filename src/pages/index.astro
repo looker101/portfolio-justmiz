@@ -1,137 +1,62 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import site from '../data/site.json';
-import '../styles/global.css';
+import { byOrder, paragraphs } from '../lib/seo.js';
 
 const title = site.seoTitle || `${site.name} | Digital character art & commissions`;
-const abs = (path) => (Astro.site ? new URL(path, Astro.site).href : path);
-const canonical = Astro.site ? abs('/') : null;
-const ogImage = abs(site.shareImage ?? site.gallery[0]?.image);
-
-// Opzioni grafiche scelte dal pannello; valori non validi tornano al default
-const design = site.design ?? {};
-const hex = (v, fallback) => (/^#[0-9a-f]{6}$/i.test(v ?? '') ? v : fallback);
-const accent = hex(design.accentColor, '#d6487a');
-const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16));
-const onAccent = 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#17121a' : '#ffffff';
-const fonts = ['Poppins', 'Nunito', 'Playfair Display', 'Caveat', 'Bebas Neue', 'Space Grotesk'];
-const fontStack = (f) => (fonts.includes(f) ? `'${f}', system-ui, sans-serif` : 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif');
-const webFonts = [...new Set([design.headingFont, design.bodyFont])].filter((f) => fonts.includes(f));
-const fontsUrl = webFonts.length
-  ? `https://fonts.googleapis.com/css2?${webFonts.map((f) => `family=${f.replace(/ /g, '+')}`).join('&')}&display=swap`
-  : null;
-const columns = { small: '4 120px', medium: '3 150px', large: '2 260px' }[design.gallerySize] ?? '3 150px';
-const radius = { square: '0px', rounded: '16px', 'very-rounded': '32px' }[design.corners] ?? '16px';
-const theme = [
-  `--accent:${accent}`,
-  `--bg:${hex(design.backgroundColor, '#17121a')}`,
-  `--text:${hex(design.textColor, '#f6eef3')}`,
-  `--on-accent:${onAccent}`,
-  `--radius:${radius}`,
-  `--columns:${columns}`,
-  `--font-body:${fontStack(design.bodyFont)}`,
-  `--font-heading:${fontStack(design.headingFont)}`,
-].join(';');
-const sections = (design.sections ?? []).filter((s) => s.show);
-const heroImage = design.heroImage ? encodeURI(design.heroImage) : null;
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      name: site.name,
-      jobTitle: 'Digital artist',
-      description: site.description,
-      sameAs: site.socials.map((s) => s.url),
-      url: abs('/'),
-    },
-    ...site.commissions.map((c) => ({
-      '@type': 'Service',
-      name: c.title,
-      description: c.description,
-      provider: { '@type': 'Person', name: site.name },
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'USD',
-        price: c.price.replace(/[^0-9.]/g, ''),
-        url: site.kofiCommissionsUrl,
-      },
-    })),
-  ],
-};
+const sections = (site.design?.sections ?? []).filter((s) => s.show);
+const heroImage = site.design?.heroImage ? encodeURI(site.design.heroImage) : null;
+// Home gallery: artworks marked "Show on the home page" (all of them if none is marked)
+const art = (await getCollection('art')).sort(byOrder);
+const featured = art.filter((a) => a.data.featured !== false);
 ---
-<!doctype html>
-<html lang="en" style={theme}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={site.description} />
-    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={site.description} />
-    {canonical && <link rel="canonical" href={canonical} />}
-    {canonical && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary_large_image" />
-    {fontsUrl && <link rel="stylesheet" href={fontsUrl} />}
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  </head>
-  <body>
-    <nav class="nav" aria-label="Main">
-      <div class="wrap">
-        <a class="brand" href="#top">{site.name}</a>
-        {sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
-      </div>
-    </nav>
-    <main id="top">
-      <header class:list={['hero', { 'has-image': heroImage }]} style={heroImage ? `--hero:url("${heroImage}")` : undefined}>
-        <div class="wrap">
-          <h1>{site.heroTitle || site.name}</h1>
-          <p>{site.tagline}</p>
-          <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a>
-        </div>
-      </header>
+<BaseLayout title={title} path="/">
+  <header class:list={['hero', { 'has-image': heroImage }]} style={heroImage ? `--hero:url("${heroImage}")` : undefined}>
+    <div class="wrap">
+      <h1>{site.heroTitle || site.name}</h1>
+      <p>{site.tagline}</p>
+      <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a>
+    </div>
+  </header>
 
-      {sections.map((section) => {
-        if (section.id === 'gallery') return (
-          <section id="gallery" class="wrap gallery" aria-labelledby="gallery-title">
+  {sections.map((section) => {
+    if (section.id === 'gallery') return (
+      <section id="gallery" class="wrap gallery" aria-labelledby="gallery-title">
         <h2 id="gallery-title">{section.title}</h2>
         {site.galleryNote && <p class="note">{site.galleryNote}</p>}
         <div class="grid">
-          {site.gallery.map((item) => (
-            <a href={item.image} target="_blank" rel="noopener">
-              <img src={item.image} alt={item.alt} loading="lazy" />
+          {(featured.length ? featured : art).map((a) => (
+            <a href={`/art/${a.id}/`}>
+              <img src={a.data.image} alt={a.data.alt} loading="lazy" />
             </a>
           ))}
         </div>
+        <p><a href="/art/">See the full gallery</a></p>
       </section>
-        );
-        if (section.id === 'commissions') return (
-          <section id="commissions" class="wrap" aria-labelledby="commissions-title">
+    );
+    if (section.id === 'commissions') return (
+      <section id="commissions" class="wrap" aria-labelledby="commissions-title">
         <h2 id="commissions-title">{section.title}</h2>
         <div class="cards">
           {site.commissions.map((c) => (
             <article class="card">
-              <h3>{c.title}</h3>
+              <h3>{c.slug ? <a class="card-link" href={`/commissions/${c.slug}/`}>{c.title}</a> : c.title}</h3>
               <p class="price">{c.price}</p>
               <p>{c.description}</p>
               {site.showSold && <p class="sold">{c.sold} sold</p>}
+              {c.slug && <p class="more"><a href={`/commissions/${c.slug}/`}>What you get and how to order</a></p>}
             </article>
           ))}
         </div>
-        {site.showStats && (
-          <p class="stats">{site.stats.supporters} supporters on Ko-fi</p>
-        )}
+        {site.showStats && <p class="stats">{site.stats.supporters} supporters on Ko-fi</p>}
         <p style="margin-top:24px">
           <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">See all options and order</a>
         </p>
       </section>
-        );
-        if (section.id === 'how') return (
-          <section id="how" class="wrap" aria-labelledby="how-title">
+    );
+    if (section.id === 'how') return (
+      <section id="how" class="wrap" aria-labelledby="how-title">
         <h2 id="how-title">{section.title}</h2>
         <ol class="steps">
           {site.steps.map((s) => (
@@ -139,34 +64,30 @@ const jsonLd = {
           ))}
         </ol>
       </section>
-        );
-        if (section.id === 'faq') return (
-          <section id="faq" class="wrap faq" aria-labelledby="faq-title">
-            <h2 id="faq-title">{section.title}</h2>
-            {(site.faq ?? []).map((f) => (
-              <article class="card">
-                <h3>{f.question}</h3>
-                <p>{f.answer}</p>
-              </article>
-            ))}
-          </section>
-        );
-        if (section.id === 'about') return (
-          <section id="about" class="wrap about" aria-labelledby="about-title">
+    );
+    if (section.id === 'faq') return (
+      <section id="faq" class="wrap faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">{section.title}</h2>
+        {(site.faq ?? []).map((f) => (
+          <article class="card">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </article>
+        ))}
+      </section>
+    );
+    if (section.id === 'about') return (
+      <section id="about" class="wrap about" aria-labelledby="about-title">
         <h2 id="about-title">{section.title}</h2>
-        <p>{site.bio}</p>
+        {paragraphs(site.bio).map((p) => <p>{p}</p>)}
+        <p><a href="/about/">More about me</a></p>
         <ul class="socials">
           {site.socials.map((s) => (
             <li><a href={s.url} rel="noopener me">{s.label}</a></li>
           ))}
         </ul>
       </section>
-        );
-        return null;
-      })}
-    </main>
-    <footer>
-      <div class="wrap">© {new Date().getFullYear()} {site.name}. All artworks belong to the artist.</div>
-    </footer>
-  </body>
-</html>
+    );
+    return null;
+  })}
+</BaseLayout>
