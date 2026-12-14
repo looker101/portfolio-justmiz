@@ -1,0 +1,152 @@
+---
+import site from '../data/site.json';
+import '../styles/global.css';
+import { urls } from '../lib/seo.js';
+
+/**
+ * Shared page shell: theme from the panel, SEO head, one JSON-LD @graph, nav, footer.
+ * Props:
+ *  - title, description, path (e.g. '/art/red-demon/'), image (path of the share image)
+ *  - pageType: schema.org type of the page node (WebPage, ProfilePage, CollectionPage...)
+ *  - page: extra properties merged into the page node (e.g. mainEntity)
+ *  - breadcrumbs: [{ name, path }] after Home; shown on the page and in JSON-LD
+ *  - graph: extra JSON-LD nodes for this page (artwork, service...)
+ */
+const {
+  title,
+  description = site.description,
+  path = '/',
+  image = site.shareImage,
+  pageType = 'WebPage',
+  page = {},
+  breadcrumbs = [],
+  graph = [],
+} = Astro.props;
+
+const { abs, personId, websiteId } = urls(Astro.site);
+const pageUrl = abs(path);
+const canonical = Astro.site ? pageUrl : null;
+const ogImage = image ? abs(image) : null;
+
+// Design options chosen in the panel; invalid values fall back to the defaults
+const design = site.design ?? {};
+const hex = (v, fallback) => (/^#[0-9a-f]{6}$/i.test(v ?? '') ? v : fallback);
+const accent = hex(design.accentColor, '#d6487a');
+const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16));
+const onAccent = 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#17121a' : '#ffffff';
+const fonts = ['Poppins', 'Nunito', 'Playfair Display', 'Caveat', 'Bebas Neue', 'Space Grotesk'];
+const fontStack = (f) => (fonts.includes(f) ? `'${f}', system-ui, sans-serif` : 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif');
+const webFonts = [...new Set([design.headingFont, design.bodyFont])].filter((f) => fonts.includes(f));
+const fontsUrl = webFonts.length
+  ? `https://fonts.googleapis.com/css2?${webFonts.map((f) => `family=${f.replace(/ /g, '+')}`).join('&')}&display=swap`
+  : null;
+const columns = { small: '4 120px', medium: '3 150px', large: '2 260px' }[design.gallerySize] ?? '3 150px';
+const radius = { square: '0px', rounded: '16px', 'very-rounded': '32px' }[design.corners] ?? '16px';
+const theme = [
+  `--accent:${accent}`,
+  `--bg:${hex(design.backgroundColor, '#17121a')}`,
+  `--text:${hex(design.textColor, '#f6eef3')}`,
+  `--on-accent:${onAccent}`,
+  `--radius:${radius}`,
+  `--columns:${columns}`,
+  `--font-body:${fontStack(design.bodyFont)}`,
+  `--font-heading:${fontStack(design.headingFont)}`,
+].join(';');
+
+// Same menu on every page: gallery and about have their own pages, the rest lives on the home
+const ownPage = { gallery: '/art/', about: '/about/' };
+const menu = (design.sections ?? [])
+  .filter((s) => s.show)
+  .map((s) => ({ title: s.title, href: ownPage[s.id] ?? `/#${s.id}` }));
+
+const crumbs = breadcrumbs.length ? [{ name: 'Home', path: '/' }, ...breadcrumbs] : [];
+const sameAs = [...new Set([site.kofiUrl, ...(site.socials ?? []).map((s) => s.url)].filter(Boolean))];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: abs('/'),
+      name: site.name,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      url: abs('/'),
+      jobTitle: 'Digital artist',
+      description: site.personDescription || site.description,
+      ...(site.avatar || site.shareImage ? { image: abs(site.avatar || site.shareImage) } : {}),
+      sameAs,
+    },
+    {
+      '@type': pageType,
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': websiteId },
+      ...(ogImage ? { primaryImageOfPage: ogImage } : {}),
+      ...(crumbs.length ? { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } } : {}),
+      ...page,
+    },
+    ...(crumbs.length
+      ? [{
+          '@type': 'BreadcrumbList',
+          '@id': `${pageUrl}#breadcrumb`,
+          itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+        }]
+      : []),
+    ...graph,
+  ],
+};
+---
+<!doctype html>
+<html lang="en" style={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {fontsUrl && <link rel="stylesheet" href={fontsUrl} />}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}</a>
+        {menu.map((m) => <a href={m.href}>{m.title}</a>)}
+      </div>
+    </nav>
+    <main id="top">
+      {crumbs.length > 0 && (
+        <nav class="wrap crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">© {new Date().getFullYear()} {site.name}. All artworks belong to the artist.</div>
+    </footer>
+  </body>
+</html>
