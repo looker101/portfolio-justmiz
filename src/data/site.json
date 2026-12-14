@@ -3,6 +3,29 @@
   "heroTitle": "Justmiz Art",
   "tagline": "Digital artist. Custom lineart commissions for your characters.",
   "bio": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters. I take lineart commissions on Ko-fi: headshots and half body portraits, chibis and full body figures. Tell me about your character, share a few references and let's bring it to life.",
+  "aboutTitle": "About Justmiz",
+  "aboutSeoTitle": "About Justmiz | Digital artist and lineart commissions",
+  "aboutDescription": "Justmiz is a digital artist who draws expressive characters, from cute portraits to horror and surreal pieces, and takes lineart commissions on Ko-fi.",
+  "aboutLong": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters.\n\nMy personal work goes from bright, cheerful portraits to horror, surreal and dark fantasy pieces: glowing hair, broken mirrors, demons and glitches. You can see a selection in my gallery.\n\nFor commissions I focus on clean lineart: headshots and half body portraits, chibis and full body figures. Tell me about your character, share a few references and let's bring it to life. All orders go through my Ko-fi page.",
+  "aboutFacts": [
+    {
+      "label": "What I draw",
+      "value": "Expressive characters: portraits, cute pieces, horror, surreal and dark fantasy"
+    },
+    {
+      "label": "Commissions",
+      "value": "Lineart only (no colour): headshot or half body, chibi, full body"
+    },
+    {
+      "label": "Prices",
+      "value": "From $6 (headshot, half body, chibi) and from $8 (full body)"
+    },
+    {
+      "label": "Where to order",
+      "value": "Ko-fi, ko-fi.com/justmiz"
+    }
+  ],
+  "avatar": "",
   "seoTitle": "Justmiz | Lineart Commissions: Headshots, Chibis, Full Body",
   "galleryNote": "A selection of my full colour artwork. Commissions are currently lineart only.",
   "faq": [
@@ -68,66 +91,58 @@
       }
     ]
   },
-  "gallery": [
-    {
-      "image": "/images/orange-hair-peace-sign.webp",
-      "alt": "Digital painting of a smiling woman with long flowing orange hair making a peace sign against a blue sky"
-    },
-    {
-      "image": "/images/pink-cat-ears.webp",
-      "alt": "Smiling woman with curly pink hair, cat ears, a pink bow blouse and white gloves"
-    },
-    {
-      "image": "/images/pink-glow-hair.webp",
-      "alt": "Digital painting of a woman with glowing pink and blue wavy hair on a dark background"
-    },
-    {
-      "image": "/images/shattered-mirror.webp",
-      "alt": "Portrait of a black-haired woman reflected in the shards of a shattered mirror"
-    },
-    {
-      "image": "/images/glitch-hero.webp",
-      "alt": "Blonde masked character with blue gloves dissolving into red and orange glitch pixels"
-    },
-    {
-      "image": "/images/floral-cloak.webp",
-      "alt": "Full-body character design with a pale mask, a green and crimson hooded cloak and flowers"
-    },
-    {
-      "image": "/images/red-demon.webp",
-      "alt": "Grinning red-skinned demon with curved horns and dark hair"
-    },
-    {
-      "image": "/images/many-eyes-portrait.webp",
-      "alt": "Surreal portrait with repeated eyes, noses and mouths on a yellow background"
-    },
-    {
-      "image": "/images/cinematic-scene.webp",
-      "alt": "Long-haired man standing in front of a giant shadowy figure with a glowing blue symbol"
-    },
-    {
-      "image": "/images/bandaged-figures.webp",
-      "alt": "Two bandaged horror figures connected by a chain of eyes on a red background"
-    }
-  ],
   "commissions": [
     {
       "title": "Headshots / Half body",
+      "slug": "headshot-half-body",
+      "pageTitle": "Headshot & half body commissions",
       "price": "from $6",
       "description": "Head or half-body portrait of your character, from any angle. Lineart only (no color), with optional add-ons.",
-      "sold": 16
+      "details": "A headshot or half body portrait focuses on your character's face and expression, drawn from any angle you like.\n\nYou get clean digital lineart, without colour. Optional add-ons and their prices are listed on my Ko-fi page.",
+      "includes": [
+        "Head only or half body, from any angle",
+        "Clean digital lineart (no colour)",
+        "Optional add-ons, listed on Ko-fi"
+      ],
+      "sold": 16,
+      "orderUrl": "https://ko-fi.com/justmiz/commissions",
+      "seoTitle": "Headshot & Half Body Lineart Commissions from $6 | Justmiz",
+      "metaDescription": "Order a headshot or half body lineart commission of your character from digital artist Justmiz. Any angle, from $6, on Ko-fi."
     },
     {
       "title": "Chibis!!",
+      "slug": "chibi",
+      "pageTitle": "Chibi commissions",
       "price": "from $6",
       "description": "A cute chibi version of your character: full body or head only. Lineart only (no color), with optional add-ons.",
-      "sold": 1
+      "details": "A chibi is a small, cute version of your character with a big head and a tiny body.\n\nYou can choose a full body chibi or the head only. You get clean digital lineart, without colour. Optional add-ons and their prices are listed on my Ko-fi page.",
+      "includes": [
+        "Full body chibi or head only",
+        "Clean digital lineart (no colour)",
+        "Optional add-ons, listed on Ko-fi"
+      ],
+      "sold": 1,
+      "orderUrl": "https://ko-fi.com/justmiz/commissions",
+      "seoTitle": "Chibi Lineart Commissions from $6 | Justmiz",
+      "metaDescription": "Order a cute chibi lineart commission of your character from digital artist Justmiz: full body or head only, from $6 on Ko-fi."
     },
     {
       "title": "Full body",
+      "slug": "full-body",
+      "pageTitle": "Full body commissions",
       "price": "from $8",
       "description": "Full-body figure of your character in any pose. Lineart only (no color), with optional add-ons.",
-      "sold": 14
+      "details": "A full body commission shows your whole character, head to toe, in the pose you choose.\n\nYou get clean digital lineart, without colour. Optional add-ons and their prices are listed on my Ko-fi page.",
+      "includes": [
+        "Your character from head to toe",
+        "Any pose you like",
+        "Clean digital lineart (no colour)",
+        "Optional add-ons, listed on Ko-fi"
+      ],
+      "sold": 14,
+      "orderUrl": "https://ko-fi.com/justmiz/commissions",
+      "seoTitle": "Full Body Lineart Commissions from $8 | Justmiz",
+      "metaDescription": "Order a full body lineart commission of your character in any pose from digital artist Justmiz. From $8 on Ko-fi."
     }
   ],
   "steps": [
@@ -148,6 +163,10 @@
     {
       "label": "Ko-fi",
       "url": "https://ko-fi.com/justmiz"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/just_mizuki_/"
     }
   ],
   "showStats": true,

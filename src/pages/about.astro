@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { paragraphs, urls } from '../lib/seo.js';
+
+const { personId } = urls(Astro.site);
+const heading = site.aboutTitle || `About ${site.name}`;
+const text = paragraphs(site.aboutLong || site.bio);
+const facts = site.aboutFacts ?? [];
+---
+<BaseLayout
+  title={site.aboutSeoTitle || `${heading} | Digital artist`}
+  description={site.aboutDescription || site.description}
+  path="/about/"
+  image={site.avatar || site.shareImage}
+  pageType="ProfilePage"
+  breadcrumbs={[{ name: 'About', path: '/about/' }]}
+  page={{ mainEntity: { '@id': personId } }}
+>
+  <article class="wrap about-page">
+    <h1>{heading}</h1>
+    {site.avatar && <img class="avatar" src={site.avatar} alt={`${site.name}, avatar`} width="160" height="160" />}
+    <div class="prose">{text.map((p) => <p>{p}</p>)}</div>
+
+    {facts.length > 0 && (
+      <section>
+        <h2>Quick facts</h2>
+        <dl class="facts card">
+          {facts.map((f) => <><dt>{f.label}</dt><dd>{f.value}</dd></>)}
+        </dl>
+      </section>
+    )}
+
+    <section>
+      <h2>Find me online</h2>
+      <ul class="socials">
+        {site.socials.map((s) => (
+          <li><a href={s.url} rel="noopener me">{s.label}</a></li>
+        ))}
+      </ul>
+      <p><a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a></p>
+    </section>
+  </article>
+</BaseLayout>

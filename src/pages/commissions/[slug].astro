@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import { minPrice, paragraphs, urls } from '../../lib/seo.js';
+
+// One page per commission type that has a page address (slug) in the panel
+export function getStaticPaths() {
+  return site.commissions
+    .filter((c) => c.slug)
+    .map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props;
+const { abs, personId } = urls(Astro.site);
+const path = `/commissions/${c.slug}/`;
+const heading = c.pageTitle || `${c.title} commissions`;
+const price = minPrice(c.price);
+const orderUrl = c.orderUrl || site.kofiCommissionsUrl;
+const others = site.commissions.filter((o) => o.slug && o.slug !== c.slug);
+
+const service = {
+  '@type': 'Service',
+  '@id': abs(`${path}#service`),
+  name: heading,
+  serviceType: 'Lineart commission',
+  description: c.description,
+  url: abs(path),
+  provider: { '@id': personId },
+  ...(price
+    ? {
+        offers: {
+          '@type': 'Offer',
+          url: orderUrl,
+          price,
+          priceCurrency: 'USD',
+          priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'USD' },
+        },
+      }
+    : {}),
+};
+---
+<BaseLayout
+  title={c.seoTitle || `${heading} ${c.price} | ${site.name}`}
+  description={c.metaDescription || c.description}
+  path={path}
+  breadcrumbs={[{ name: c.title, path }]}
+  page={{ mainEntity: { '@id': service['@id'] } }}
+  graph={[service]}
+>
+  <article class="wrap commission">
+    <h1>{heading}</h1>
+    <p class="price">{c.price}</p>
+    <p class="lead">{c.description}</p>
+
+    {paragraphs(c.details).map((p) => <p>{p}</p>)}
+
+    {c.includes?.length > 0 && (
+      <section>
+        <h2>What you get</h2>
+        <ul>{c.includes.map((i) => <li>{i}</li>)}</ul>
+      </section>
+    )}
+
+    <section>
+      <h2>How to order</h2>
+      <ol class="steps">
+        {site.steps.map((s) => (
+          <li class="card"><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+      <p style="margin-top:24px">
+        <a class="btn" href={orderUrl} rel="noopener">Order this commission</a>
+      </p>
+    </section>
+
+    {others.length > 0 && (
+      <section>
+        <h2>Other commissions</h2>
+        <ul>
+          {others.map((o) => (
+            <li><a href={`/commissions/${o.slug}/`}>{o.title}</a> <span class="price-inline">{o.price}</span></li>
+          ))}
+        </ul>
+        <p>Want to see my style first? <a href="/art/">Browse the gallery</a>.</p>
+      </section>
+    )}
+  </article>
+</BaseLayout>
