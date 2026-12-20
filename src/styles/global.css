@@ -96,3 +96,11 @@ article section { padding: 32px 0 0; }
 .commission .lead { font-size: 1.1rem; max-width: 680px; }
 .commission > p { max-width: 680px; }
 .avatar { border-radius: 50%; margin-bottom: 16px; }
+
+/* Commission request form */
+.request-form { display: grid; gap: 18px; }
+.request-form label { display: grid; gap: 6px; }
+.request-form input:not([type="checkbox"]), .request-form select, .request-form textarea { width: 100%; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+.request-form .check { grid-template-columns: auto 1fr; align-items: start; }
+.request-form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+.request-form .hp { position: absolute; left: -9999px; }

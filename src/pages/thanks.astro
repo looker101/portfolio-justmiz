@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title={`Request sent | ${site.name}`} path="/thanks/" noindex>
+  <article class="wrap prose">
+    <h1>Request sent</h1>
+    <p>Thank you! I will read it and answer by email. Nothing to pay for now.</p>
+    <p><a class="btn" href="/art/">See the gallery</a></p>
+  </article>
+</BaseLayout>

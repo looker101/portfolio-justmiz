@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout
+  title={`Request a commission | ${site.name}`}
+  description={`Send ${site.name} your commission idea with references. You pay only after the request is accepted.`}
+  path="/request/"
+  breadcrumbs={[{ name: 'Request a commission', path: '/request/' }]}
+>
+  <article class="wrap prose">
+    <h1>Request a commission</h1>
+    <p>Tell me about your character. I will answer by email, and you pay only if I accept your request.</p>
+
+    <form class="request-form" action="/api/request" method="post" enctype="multipart/form-data">
+      <label>Commission
+        <select name="commission" required>
+          {site.commissions.map((c) => <option value={c.slug}>{c.title} ({c.price})</option>)}
+        </select>
+      </label>
+      <label>Your name <input name="name" required maxlength="100" autocomplete="name" /></label>
+      <label>Email <input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+      <label>Description (character, pose, details) <textarea name="description" rows="7" required maxlength="4000"></textarea></label>
+      <label>Reference images (up to 3, JPG, PNG or WebP, 4 MB in total)
+        <input type="file" name="references" accept="image/jpeg,image/png,image/webp" multiple />
+      </label>
+      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="check"><input type="checkbox" name="privacy" value="yes" required /> <span>I have read the <a href="/privacy/">privacy notice</a>.</span></label>
+      <button class="btn" type="submit">Send request</button>
+    </form>
+  </article>
+</BaseLayout>
