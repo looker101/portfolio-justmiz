@@ -38,7 +38,7 @@ const facts = site.aboutFacts ?? [];
           <li><a href={s.url} rel="noopener me">{s.label}</a></li>
         ))}
       </ul>
-      <p><a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a></p>
+      <p><a class="btn" href={site.kofiCommissionsUrl} rel="noopener" data-umami-event="order-click">Order a commission on Ko-fi</a></p>
     </section>
   </article>
 </BaseLayout>

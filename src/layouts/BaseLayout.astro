@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import analytics from '../data/analytics.json';
 import '../styles/global.css';
 import { urls } from '../lib/seo.js';
 
@@ -125,6 +126,9 @@ const jsonLd = {
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
     {fontsUrl && <link rel="stylesheet" href={fontsUrl} />}
+    {analytics.umamiId && (
+      <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={analytics.umamiId}></script>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

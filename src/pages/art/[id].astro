@@ -77,7 +77,7 @@ const artwork = {
           <li><a href={`/commissions/${c.slug}/`}>{c.title}</a> <span class="price-inline">{c.price}</span></li>
         ))}
       </ul>
-      <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order on Ko-fi</a>
+      <a class="btn" href={site.kofiCommissionsUrl} rel="noopener" data-umami-event="order-click">Order on Ko-fi</a>
     </aside>
 
     <nav class="pager" aria-label="More artworks">

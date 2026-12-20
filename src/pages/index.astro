@@ -16,7 +16,7 @@ const featured = art.filter((a) => a.data.featured !== false);
     <div class="wrap">
       <h1>{site.heroTitle || site.name}</h1>
       <p>{site.tagline}</p>
-      <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order a commission on Ko-fi</a>
+      <a class="btn" href={site.kofiCommissionsUrl} rel="noopener" data-umami-event="order-click">Order a commission on Ko-fi</a>
     </div>
   </header>
 
@@ -51,7 +51,7 @@ const featured = art.filter((a) => a.data.featured !== false);
         </div>
         {site.showStats && <p class="stats">{site.stats.supporters} supporters on Ko-fi</p>}
         <p style="margin-top:24px">
-          <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">See all options and order</a>
+          <a class="btn" href={site.kofiCommissionsUrl} rel="noopener" data-umami-event="order-click">See all options and order</a>
         </p>
       </section>
     );
