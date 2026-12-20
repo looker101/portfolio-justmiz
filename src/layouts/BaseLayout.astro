@@ -25,9 +25,13 @@ const {
   noindex = false,
 } = Astro.props;
 
+// Netlify branch and PR previews must never end up on search engines
+const isPreview = Boolean(process.env.CONTEXT) && process.env.CONTEXT !== 'production';
+const hidden = noindex || site.noindex || isPreview;
+
 const { abs, personId, websiteId } = urls(Astro.site);
 const pageUrl = abs(path);
-const canonical = Astro.site && !noindex ? pageUrl : null;
+const canonical = Astro.site && !hidden ? pageUrl : null;
 const ogImage = image ? abs(image) : null;
 
 // Design options chosen in the panel; invalid values fall back to the defaults
@@ -115,7 +119,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {(noindex || site.noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
