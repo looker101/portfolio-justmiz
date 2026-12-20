@@ -21,11 +21,12 @@ const {
   page = {},
   breadcrumbs = [],
   graph = [],
+  noindex = false,
 } = Astro.props;
 
 const { abs, personId, websiteId } = urls(Astro.site);
 const pageUrl = abs(path);
-const canonical = Astro.site ? pageUrl : null;
+const canonical = Astro.site && !noindex ? pageUrl : null;
 const ogImage = image ? abs(image) : null;
 
 // Design options chosen in the panel; invalid values fall back to the defaults
@@ -113,7 +114,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || site.noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -146,7 +147,7 @@ const jsonLd = {
       <slot />
     </main>
     <footer>
-      <div class="wrap">© {new Date().getFullYear()} {site.name}. All artworks belong to the artist.</div>
+      <div class="wrap">© {new Date().getFullYear()} {site.name}. All artworks belong to the artist. <a href="/privacy/">Privacy</a></div>
     </footer>
   </body>
 </html>

@@ -7,6 +7,7 @@ export const GET = async ({ site }) => {
     '/',
     '/about/',
     '/art/',
+    '/privacy/',
     ...data.commissions.filter((c) => c.slug).map((c) => `/commissions/${c.slug}/`),
     ...(await getCollection('art')).map((a) => `/art/${a.id}/`),
   ];

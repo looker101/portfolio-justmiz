@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+// The panel can switch to a Google Font: the notice must follow that choice
+const design = site.design ?? {};
+const usesGoogleFonts = [design.headingFont, design.bodyFont].some((f) => f && f !== 'System');
+---
+<BaseLayout
+  title={`Privacy | ${site.name}`}
+  description={`How the ${site.name} website handles your data.`}
+  path="/privacy/"
+  breadcrumbs={[{ name: 'Privacy', path: '/privacy/' }]}
+>
+  <article class="wrap prose">
+    <h1>Privacy</h1>
+    <p>This website is a portfolio run by the artist {site.name}. It has no accounts, no contact forms, no advertising and no analytics, and it does not set cookies.</p>
+
+    <h2>Hosting</h2>
+    <p>The site is hosted by Netlify. Like any web host, Netlify processes technical data such as your IP address and browser type to deliver the pages and keep the service secure. See the <a href="https://www.netlify.com/privacy/" rel="noopener">Netlify privacy policy</a>.</p>
+
+    {usesGoogleFonts && (
+      <Fragment>
+        <h2>Fonts</h2>
+        <p>Some fonts are loaded from Google Fonts, so your browser sends your IP address to Google. See the <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.</p>
+      </Fragment>
+    )}
+
+    <h2>Links to other sites</h2>
+    <p>Orders and payments happen on Ko-fi, and social links open other platforms. Their own privacy policies apply there.</p>
+
+    <h2>Your rights and contact</h2>
+    <p>You can ask for access to, correction of or deletion of your personal data by sending a message on <a href={site.kofiUrl} rel="noopener">Ko-fi</a>.</p>
+  </article>
+</BaseLayout>
