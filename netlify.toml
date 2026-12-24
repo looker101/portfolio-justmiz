@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Permanent redirect from the old Netlify address to the custom domain
+[[redirects]]
+  from = "https://justmiz-art.netlify.app/*"
+  to = "https://justmizz.com/:splat"
+  status = 301
+  force = true
