@@ -1,12 +1,12 @@
 {
   "name": "Justmiz",
   "heroTitle": "Justmiz Art",
-  "tagline": "Digital artist. Custom lineart commissions for your characters.",
-  "bio": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters. I take lineart commissions on Ko-fi: headshots and half body portraits, chibis and full body figures. Tell me about your character, share a few references and let's bring it to life.",
+  "tagline": "Digital artist. Custom character commissions, in clean lineart or full colour.",
+  "bio": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters. I take character commissions on Ko-fi: headshots and half body portraits, chibis and full body figures, in clean lineart or with colour and shading. Tell me about your character, share a few references and let's bring it to life.",
   "aboutTitle": "About Justmiz",
-  "aboutSeoTitle": "About Justmiz | Digital artist and lineart commissions",
-  "aboutDescription": "Justmiz is a digital artist drawing on Procreate for over 6 years: expressive characters, fan art from Dispatch, One Piece and Mouthwashing, and lineart commissions on Ko-fi.",
-  "aboutLong": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters. I've been drawing for more than 6 years, always on a tablet with Procreate.\n\nI draw a bit of everything, but my favourite worlds are Dispatch, One Piece, I'm Not a Human, Mouthwashing and Knights of Guinevere. My personal work goes from bright, cheerful portraits to horror, surreal and dark fantasy pieces. You can see a selection in my gallery.\n\nMy goal is to work as a character designer for a big studio, like Marvel, DC or Glitch Productions.\n\nFor commissions I focus on clean lineart: headshots and half body portraits, chibis and full body figures. Each piece takes me 2 to 5 hours, depending on the details. Tell me about your character, share a few references and let's bring it to life. All orders go through my Ko-fi page.",
+  "aboutSeoTitle": "About Justmiz | Digital artist and character commissions",
+  "aboutDescription": "Justmiz is a digital artist drawing on Procreate for over 6 years: expressive characters, fan art from Dispatch, One Piece and Mouthwashing, and character commissions on Ko-fi.",
+  "aboutLong": "Hi, I'm Justmiz, a digital artist who loves drawing bold, expressive characters. I've been drawing for more than 6 years, always on a tablet with Procreate.\n\nI draw a bit of everything, but my favourite worlds are Dispatch, One Piece, I'm Not a Human, Mouthwashing and Knights of Guinevere. My personal work goes from bright, cheerful portraits to horror, surreal and dark fantasy pieces. You can see a selection in my gallery.\n\nMy goal is to work as a character designer for a big studio, like Marvel, DC or Glitch Productions.\n\nFor commissions I draw headshots and half body portraits, chibis and full body figures. The base price is for clean lineart, and you can add colour, shading or more characters. Each piece takes me 2 to 5 hours, depending on the details. Tell me about your character, share a few references and let's bring it to life. All orders go through my Ko-fi page.",
   "aboutFacts": [
     {
       "label": "Experience",
@@ -22,7 +22,7 @@
     },
     {
       "label": "Commissions",
-      "value": "Lineart only (no colour): headshot or half body, chibi, full body"
+      "value": "Headshot or half body, chibi, full body: lineart as standard, colour and shading as add-ons"
     },
     {
       "label": "Prices",
@@ -42,20 +42,20 @@
     }
   ],
   "avatar": "",
-  "seoTitle": "Justmiz | Lineart Commissions: Headshots, Chibis, Full Body",
-  "galleryNote": "A selection of my full colour artwork. Commissions are currently lineart only.",
+  "seoTitle": "Justmiz | Character Commissions: Headshots, Chibis, Full Body",
+  "galleryNote": "A selection of my personal artwork.",
   "faq": [
     {
       "question": "What kind of commissions do you offer?",
-      "answer": "Lineart commissions in three formats: headshot or half body, chibi, and full body."
+      "answer": "Character commissions in three formats: headshot or half body, chibi, and full body. The base price is for clean lineart, and colour and shading are add-ons."
     },
     {
       "question": "Are commissions in colour?",
-      "answer": "No, commissions are lineart only. The coloured pieces in the gallery show my personal style."
+      "answer": "They can be. The base price is for clean lineart. Colour, shading and extra characters are add-ons: open a commission on my Ko-fi page to see the options and their prices."
     },
     {
       "question": "How much does a commission cost?",
-      "answer": "Headshots, half body and chibis start from $6, full body starts from $8. Add-ons are listed on Ko-fi."
+      "answer": "For lineart, headshots, half body and chibis start from $6 and full body starts from $8. Colour, shading, extra characters and the other add-ons are priced on Ko-fi: open a commission there and you see them straight away."
     },
     {
       "question": "How do I order?",
@@ -75,7 +75,7 @@
     },
     {
       "question": "Can I use the artwork commercially?",
-      "answer": "Yes, but you need to tell me before I start the commission, and tag or mention me wherever the drawing is used."
+      "answer": "As a profile picture, yes: just tag or mention me. For merch or other commercial use the price is higher, so tell me before I start the commission."
     },
     {
       "question": "What don't you draw?",
@@ -125,52 +125,74 @@
       "slug": "headshot-half-body",
       "pageTitle": "Headshot & half body commissions",
       "price": "from $6",
-      "description": "Head or half-body portrait of your character, from any angle. Lineart only (no color), with optional add-ons.",
-      "details": "A headshot or half body portrait focuses on your character's face and expression, drawn from any angle you like.\n\nYou get clean digital lineart, without colour. Optional add-ons and their prices are listed on my Ko-fi page.",
+      "description": "Head or half-body portrait of your character, from any angle. Clean lineart, with colour, shading and more as add-ons.",
+      "details": "A headshot or half body portrait focuses on your character's face and expression, drawn from any angle you like.\n\nThe base price is for clean digital lineart. Colour, shading, extra characters and the other add-ons are optional: you pick them on my Ko-fi page, where you see their prices.",
       "includes": [
         "Head only or half body, from any angle",
-        "Clean digital lineart (no colour)",
+        "Clean digital lineart, colour and shading as add-ons",
         "Optional add-ons, listed on Ko-fi"
       ],
       "sold": 16,
       "orderUrl": "https://ko-fi.com/justmiz/commissions",
-      "seoTitle": "Headshot & Half Body Lineart Commissions from $6 | Justmiz",
-      "metaDescription": "Order a headshot or half body lineart commission of your character from digital artist Justmiz. Any angle, from $6, on Ko-fi."
+      "seoTitle": "Headshot & Half Body Commissions from $6 | Justmiz",
+      "metaDescription": "Order a headshot or half body commission of your character from digital artist Justmiz, in lineart or colour. Any angle, from $6, on Ko-fi.",
+      "examples": [
+        {
+          "image": "/images/example-headshot.jpg",
+          "alt": "Coloured headshot commission of three characters in neon light: a grinning man, a pink-haired girl with horns and a woman with a visor"
+        },
+        {
+          "image": "/images/example-half-body.jpg",
+          "alt": "Coloured half body commission of a woman with long glowing pink and blue hair on a dark background"
+        }
+      ]
     },
     {
       "title": "Chibis!!",
       "slug": "chibi",
       "pageTitle": "Chibi commissions",
       "price": "from $6",
-      "description": "A cute chibi version of your character: full body or head only. Lineart only (no color), with optional add-ons.",
-      "details": "A chibi is a small, cute version of your character with a big head and a tiny body.\n\nYou can choose a full body chibi or the head only. You get clean digital lineart, without colour. Optional add-ons and their prices are listed on my Ko-fi page.",
+      "description": "A cute chibi version of your character: full body or head only. Clean lineart, with colour, shading and more as add-ons.",
+      "details": "A chibi is a small, cute version of your character with a big head and a tiny body.\n\nYou can choose a full body chibi or the head only. The base price is for clean digital lineart. Colour, shading, extra characters and the other add-ons are optional: you pick them on my Ko-fi page, where you see their prices.",
       "includes": [
         "Full body chibi or head only",
-        "Clean digital lineart (no colour)",
+        "Clean digital lineart, colour and shading as add-ons",
         "Optional add-ons, listed on Ko-fi"
       ],
       "sold": 1,
       "orderUrl": "https://ko-fi.com/justmiz/commissions",
-      "seoTitle": "Chibi Lineart Commissions from $6 | Justmiz",
-      "metaDescription": "Order a cute chibi lineart commission of your character from digital artist Justmiz: full body or head only, from $6 on Ko-fi."
+      "seoTitle": "Chibi Commissions from $6 | Justmiz",
+      "metaDescription": "Order a cute chibi commission of your character from digital artist Justmiz, in lineart or colour: full body or head only, from $6 on Ko-fi.",
+      "examples": [
+        {
+          "image": "/images/example-chibi.jpg",
+          "alt": "Coloured chibi commission of an orange-haired girl wearing a white lion pelt"
+        }
+      ]
     },
     {
       "title": "Full body",
       "slug": "full-body",
       "pageTitle": "Full body commissions",
       "price": "from $8",
-      "description": "Full-body figure of your character in any pose. Lineart only (no color), with optional add-ons.",
-      "details": "A full body commission shows your whole character, head to toe, in the pose you choose.\n\nYou get clean digital lineart, without colour. Optional add-ons and their prices are listed on my Ko-fi page.",
+      "description": "Full-body figure of your character in any pose. Clean lineart, with colour, shading and more as add-ons.",
+      "details": "A full body commission shows your whole character, head to toe, in the pose you choose.\n\nThe base price is for clean digital lineart. Colour, shading, extra characters and the other add-ons are optional: you pick them on my Ko-fi page, where you see their prices.",
       "includes": [
         "Your character from head to toe",
         "Any pose you like",
-        "Clean digital lineart (no colour)",
+        "Clean digital lineart, colour and shading as add-ons",
         "Optional add-ons, listed on Ko-fi"
       ],
       "sold": 14,
       "orderUrl": "https://ko-fi.com/justmiz/commissions",
-      "seoTitle": "Full Body Lineart Commissions from $8 | Justmiz",
-      "metaDescription": "Order a full body lineart commission of your character in any pose from digital artist Justmiz. From $8 on Ko-fi."
+      "seoTitle": "Full Body Commissions from $8 | Justmiz",
+      "metaDescription": "Order a full body commission of your character in any pose from digital artist Justmiz, in lineart or colour. From $8 on Ko-fi.",
+      "examples": [
+        {
+          "image": "/images/example-full-body.jpg",
+          "alt": "Coloured full body commission of a white-haired character with bat ears and wings, sitting on a pile of pillows"
+        }
+      ]
     }
   ],
   "steps": [
@@ -204,7 +226,7 @@
   "showSold": false,
   "kofiUrl": "https://ko-fi.com/justmiz",
   "kofiCommissionsUrl": "https://ko-fi.com/justmiz/commissions",
-  "description": "Order custom lineart from digital artist Justmiz: headshots and half body, chibis and full body characters. From $6 on Ko-fi.",
+  "description": "Order custom character art from digital artist Justmiz: headshots and half body, chibis and full body, in lineart or colour. From $6 on Ko-fi.",
   "shareImage": "/images/share.jpg",
   "noindex": false
 }

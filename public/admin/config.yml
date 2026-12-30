@@ -101,7 +101,7 @@ collections:
               - { name: details, label: Longer text on its page (empty line = new paragraph), widget: text, required: false }
               - { name: includes, label: What you get (one item per line), widget: list, required: false }
               - name: examples
-                label: Example drawings (lineart you made for this commission)
+                label: Example drawings (pieces you made for this commission)
                 label_singular: Example
                 widget: list
                 required: false
