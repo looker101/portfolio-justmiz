@@ -3,7 +3,7 @@ backend:
   repo: looker101/portfolio-justmiz
   branch: main
 
-media_folder: public/images
+media_folder: src/images
 public_folder: /images
 
 # Le foto caricate vengono ridotte e convertite in automatico
@@ -100,6 +100,14 @@ collections:
               - { name: description, label: Short description (home page and Google), widget: text }
               - { name: details, label: Longer text on its page (empty line = new paragraph), widget: text, required: false }
               - { name: includes, label: What you get (one item per line), widget: list, required: false }
+              - name: examples
+                label: Example drawings (lineart you made for this commission)
+                label_singular: Example
+                widget: list
+                required: false
+                fields:
+                  - { name: image, label: Image, widget: image }
+                  - { name: alt, label: What the image shows, widget: string }
               - { name: sold, label: Number sold, widget: number, value_type: int, default: 0 }
               - name: orderUrl
                 label: Order link

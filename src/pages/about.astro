@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import site from '../data/site.json';
 import { paragraphs, urls } from '../lib/seo.js';
+import { imageSrc } from '../lib/images.js';
 
 const { personId } = urls(Astro.site);
 const heading = site.aboutTitle || `About ${site.name}`;
@@ -19,7 +20,7 @@ const facts = site.aboutFacts ?? [];
 >
   <article class="wrap about-page">
     <h1>{heading}</h1>
-    {site.avatar && <img class="avatar" src={site.avatar} alt={`${site.name}, avatar`} width="160" height="160" />}
+    {site.avatar && <img class="avatar" src={imageSrc(site.avatar)} alt={`${site.name}, avatar`} width="160" height="160" />}
     <div class="prose">{text.map((p) => <p>{p}</p>)}</div>
 
     {facts.length > 0 && (

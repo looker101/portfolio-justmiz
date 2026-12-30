@@ -2,16 +2,31 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import site from '../data/site.json';
-import { byOrder, paragraphs } from '../lib/seo.js';
+import ArtImage from '../components/ArtImage.astro';
+import { imageSrc } from '../lib/images.js';
+import { byOrder, paragraphs, tileSizes, urls } from '../lib/seo.js';
 
 const title = site.seoTitle || `${site.name} | Digital character art & commissions`;
 const sections = (site.design?.sections ?? []).filter((s) => s.show);
-const heroImage = site.design?.heroImage ? encodeURI(site.design.heroImage) : null;
+const heroImage = site.design?.heroImage ? encodeURI(imageSrc(site.design.heroImage)) : null;
 // Home gallery: artworks marked "Show on the home page" (all of them if none is marked)
 const art = (await getCollection('art')).sort(byOrder);
 const featured = art.filter((a) => a.data.featured !== false);
+
+// Structured data for the FAQ, only while the section is visible on the page
+const { abs } = urls(Astro.site);
+const faqVisible = sections.some((s) => s.id === 'faq') && site.faq?.length > 0;
+const faq = {
+  '@type': 'FAQPage',
+  '@id': abs('/#faq'),
+  mainEntity: (site.faq ?? []).map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
 ---
-<BaseLayout title={title} path="/">
+<BaseLayout title={title} path="/" graph={faqVisible ? [faq] : []}>
   <header class:list={['hero', { 'has-image': heroImage }]} style={heroImage ? `--hero:url("${heroImage}")` : undefined}>
     <div class="wrap">
       <h1>{site.heroTitle || site.name}</h1>
@@ -28,7 +43,7 @@ const featured = art.filter((a) => a.data.featured !== false);
         <div class="grid">
           {(featured.length ? featured : art).map((a) => (
             <a href={`/art/${a.id}/`}>
-              <img src={a.data.image} alt={a.data.alt} loading="lazy" />
+              <ArtImage path={a.data.image} alt={a.data.alt} widths={[320, 480, 700, 1000]} sizes={tileSizes(site.design?.gallerySize)} loading="lazy" />
             </a>
           ))}
         </div>

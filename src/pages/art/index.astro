@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import site from '../../data/site.json';
-import { byOrder, urls } from '../../lib/seo.js';
+import ArtImage from '../../components/ArtImage.astro';
+import { byOrder, tileSizes, urls } from '../../lib/seo.js';
 
 const { abs } = urls(Astro.site);
 const art = (await getCollection('art')).sort(byOrder);
@@ -29,7 +30,7 @@ const description =
     <div class="grid">
       {art.map((a, i) => (
         <a href={`/art/${a.id}/`} class="tile">
-          <img src={a.data.image} alt={a.data.alt} loading={i < 3 ? 'eager' : 'lazy'} />
+          <ArtImage path={a.data.image} alt={a.data.alt} widths={[320, 480, 700, 1000]} sizes={tileSizes(site.design?.gallerySize)} loading={i < 3 ? 'eager' : 'lazy'} />
           <span>{a.data.title}</span>
         </a>
       ))}

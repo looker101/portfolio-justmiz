@@ -47,6 +47,7 @@ h2 { font-size: 1.8rem; }
 .grid { columns: var(--columns); column-gap: 16px; }
 .grid a { display: block; break-inside: avoid; margin-bottom: 16px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
 .gallery img { width: 100%; height: auto; transition: transform .25s; }
+.grid > img { margin-bottom: 16px; border-radius: var(--radius); }
 .grid a:hover img { transform: scale(1.03); }
 .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .nav .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 12px; padding-bottom: 12px; }
@@ -82,7 +83,7 @@ article section { padding: 32px 0 0; }
 .price-inline { color: var(--muted); }
 .prose { max-width: 680px; }
 .artwork figure { margin: 0 0 24px; }
-.artwork figure img { max-height: 85vh; width: auto; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.artwork figure img { max-height: 85vh; width: auto; height: auto; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--border); }
 .artwork figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 8px; }
 .artwork-body { display: grid; gap: 24px; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); align-items: start; }
 @media (max-width: 720px) { .artwork-body { grid-template-columns: 1fr; } }

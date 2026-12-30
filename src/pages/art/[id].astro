@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import site from '../../data/site.json';
+import ArtImage from '../../components/ArtImage.astro';
+import { imageSrc } from '../../lib/images.js';
 import { byOrder, urls } from '../../lib/seo.js';
 
 export async function getStaticPaths() {
@@ -32,7 +34,7 @@ const artwork = {
   artMedium: 'Digital',
   image: {
     '@type': 'ImageObject',
-    contentUrl: abs(d.image),
+    contentUrl: abs(imageSrc(d.image)),
     caption: d.alt,
     creator: { '@id': personId },
     creditText: site.name,
@@ -54,7 +56,7 @@ const artwork = {
   <article class="wrap artwork">
     <h1>{d.title}</h1>
     <figure>
-      <img src={d.image} alt={d.alt} fetchpriority="high" decoding="async" />
+      <ArtImage path={d.image} alt={d.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1000px) 92vw, 960px" loading="eager" fetchpriority="high" decoding="async" />
       <figcaption>{d.alt}</figcaption>
     </figure>
 

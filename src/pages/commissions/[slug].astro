@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import site from '../../data/site.json';
+import ArtImage from '../../components/ArtImage.astro';
+import { imageSrc } from '../../lib/images.js';
 import { minPrice, paragraphs, urls } from '../../lib/seo.js';
 
 // One page per commission type that has a page address (slug) in the panel
@@ -18,6 +20,8 @@ const price = minPrice(c.price);
 const orderUrl = c.orderUrl || site.kofiCommissionsUrl;
 const others = site.commissions.filter((o) => o.slug && o.slug !== c.slug);
 
+const examples = (c.examples ?? []).filter((e) => e.image);
+
 const service = {
   '@type': 'Service',
   '@id': abs(`${path}#service`),
@@ -26,6 +30,7 @@ const service = {
   description: c.description,
   url: abs(path),
   provider: { '@id': personId },
+  ...(examples.length ? { image: examples.map((e) => abs(imageSrc(e.image))) } : {}),
   ...(price
     ? {
         offers: {
@@ -43,6 +48,7 @@ const service = {
   title={c.seoTitle || `${heading} ${c.price} | ${site.name}`}
   description={c.metaDescription || c.description}
   path={path}
+  image={examples[0]?.image || site.shareImage}
   breadcrumbs={[{ name: c.title, path }]}
   page={{ mainEntity: { '@id': service['@id'] } }}
   graph={[service]}
@@ -53,6 +59,17 @@ const service = {
     <p class="lead">{c.description}</p>
 
     {paragraphs(c.details).map((p) => <p>{p}</p>)}
+
+    {examples.length > 0 && (
+      <section class="gallery">
+        <h2>Examples</h2>
+        <div class="grid">
+          {examples.map((e) => (
+            <ArtImage path={e.image} alt={e.alt} widths={[320, 480, 700, 1000]} sizes="(max-width: 620px) 50vw, 340px" loading="lazy" />
+          ))}
+        </div>
+      </section>
+    )}
 
     {c.includes?.length > 0 && (
       <section>

@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { localImage } from '../lib/images.js';
+
+// Responsive image: the browser downloads the smallest version that fits. `path` comes from the panel.
+const { path, alt, widths, sizes, ...rest } = Astro.props;
+const file = localImage(path);
+---
+{file
+  ? <Image src={file} alt={alt} widths={[...widths.filter((w) => w < file.width), Math.min(file.width, Math.max(...widths))]} sizes={sizes} {...rest} />
+  : <img src={path} alt={alt} {...rest} />}
