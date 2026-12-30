@@ -30,11 +30,11 @@
     },
     {
       "label": "Drawing time",
-      "value": "2 to 5 hours per commission, depending on the details"
+      "value": "2 to 5 hours of drawing, delivered in about 3 days depending on the details"
     },
     {
       "label": "What I don't draw",
-      "value": "No NSFW, no content involving minors, no incest. Full rules on my Ko-fi"
+      "value": "No NSFW, no incest, nothing that sexualises minors, no caricatures, no detailed backgrounds"
     },
     {
       "label": "Where to order",
@@ -59,15 +59,27 @@
     },
     {
       "question": "How do I order?",
-      "answer": "Open my Ko-fi page, pick a commission and describe your character with references, pose and details."
+      "answer": "Send me your references and the details of your character on Ko-fi or in a DM on Instagram (@just_mizuki_). You pay through my Ko-fi, and I start drawing as soon as the order is confirmed."
     },
     {
-      "question": "How long does it take, and can I ask for changes?",
-      "answer": "It depends on the piece and on my queue. Message me on Ko-fi before ordering and we will agree on timing and revisions."
+      "question": "How long does it take?",
+      "answer": "About 3 days, depending on how busy I am and how detailed the piece is. While I work I keep you updated at each step."
+    },
+    {
+      "question": "Can I ask for changes?",
+      "answer": "Yes. There is no fixed limit, and reasonable changes are free. Bigger ones, such as adding a character or more shading, cost a little extra."
+    },
+    {
+      "question": "What file do I get?",
+      "answer": "A PNG file in a standard Procreate canvas size. If you need a specific size, tell me and I will use that one."
     },
     {
       "question": "Can I use the artwork commercially?",
-      "answer": "Please ask me before ordering if you plan any commercial use."
+      "answer": "Yes, but you need to tell me before I start the commission, and tag or mention me wherever the drawing is used."
+    },
+    {
+      "question": "What don't you draw?",
+      "answer": "No NSFW, no incest, nothing that sexualises minors, no caricatures and no detailed backgrounds."
     }
   ],
   "design": {
@@ -172,7 +184,7 @@
     },
     {
       "title": "Describe your character",
-      "text": "Share references, pose and any detail you care about."
+      "text": "Share references, pose and any detail you care about, on Ko-fi or in a DM on Instagram."
     }
   ],
   "socials": [
