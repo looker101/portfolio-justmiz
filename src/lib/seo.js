@@ -30,3 +30,26 @@ export const minPrice = (label = '') => {
   const n = Number(String(label).replace(/[^0-9.]/g, ''));
   return Number.isFinite(n) && n > 0 ? n : undefined;
 };
+
+// Links in panel texts: [words](/page/) or [words](https://...)
+const LINK = /\[([^\]]+)\]\((\/[^\s)]*|https:\/\/[^\s)]+)\)/g;
+
+/** Panel text as safe HTML, with its links. */
+export const linkify = (text = '') =>
+  String(text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    .replace(LINK, '<a href="$2">$1</a>');
+
+/** Panel text without link syntax, for structured data. */
+export const plainText = (text = '') => String(text).replace(LINK, '$1');
+
+/** The artworks closest to `entry`: shared tags count more when they are rare. */
+export const similarArt = (entry, all, max = 3) => {
+  const uses = (tag) => all.filter((a) => a.data.tags?.includes(tag)).length;
+  const score = (a) =>
+    (a.data.tags ?? []).filter((t) => entry.data.tags?.includes(t)).reduce((sum, t) => sum + 1 / uses(t), 0);
+  return all
+    .filter((a) => a.id !== entry.id)
+    .sort((a, b) => score(b) - score(a) || byOrder(a, b))
+    .slice(0, max);
+};

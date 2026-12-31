@@ -105,6 +105,11 @@ article section { padding: 32px 0 0; }
 .facts dd { margin: 0; }
 .cta { margin-top: 32px; }
 .cta h2 { font-size: 1.4rem; }
+.similar h2 { font-size: 1.4rem; }
+.similar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.similar-grid a { color: var(--text); text-decoration: none; font-weight: 600; }
+.similar-grid a:hover span { text-decoration: underline; }
+.similar-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); margin-bottom: 8px; }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
 .commission .price { color: var(--accent-dark); font-weight: 700; font-size: 1.3rem; margin: 0 0 8px; }
 .commission .lead { font-size: 1.1rem; max-width: 680px; }

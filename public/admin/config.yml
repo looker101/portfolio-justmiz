@@ -36,6 +36,7 @@ collections:
             required: false
           - name: aboutLong
             label: About page text (leave an empty line between paragraphs)
+            hint: 'To add a link write [words](/art/)'
             widget: text
             required: false
           - name: aboutFacts
@@ -59,7 +60,7 @@ collections:
             summary: '{{fields.question}}'
             fields:
               - { name: question, label: Question, widget: string }
-              - { name: answer, label: Answer, widget: text }
+              - { name: answer, label: Answer, widget: text, hint: 'To add a link write [words](/art/)' }
           - name: design
             label: Design (look of the site)
             widget: object

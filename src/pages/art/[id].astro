@@ -4,17 +4,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import site from '../../data/site.json';
 import ArtImage from '../../components/ArtImage.astro';
 import { imageSrc } from '../../lib/images.js';
-import { byOrder, urls } from '../../lib/seo.js';
+import { byOrder, similarArt, urls } from '../../lib/seo.js';
 
 export async function getStaticPaths() {
   const art = (await getCollection('art')).sort(byOrder);
   return art.map((entry, i) => ({
     params: { id: entry.id },
-    props: { entry, prev: art[i - 1], next: art[i + 1] },
+    props: { entry, prev: art[i - 1], next: art[i + 1], similar: similarArt(entry, art) },
   }));
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, prev, next, similar } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const { abs, personId } = urls(Astro.site);
@@ -81,6 +81,20 @@ const artwork = {
       </ul>
       <a class="btn" href={site.kofiCommissionsUrl} rel="noopener">Order on Ko-fi</a>
     </aside>
+
+    {similar.length > 0 && (
+      <section class="similar" aria-labelledby="similar-title">
+        <h2 id="similar-title">Similar artworks</h2>
+        <div class="similar-grid">
+          {similar.map((a) => (
+            <a href={`/art/${a.id}/`}>
+              <ArtImage path={a.data.image} alt="" widths={[240, 360, 700]} sizes="(max-width: 1080px) 32vw, 340px" loading="lazy" />
+              <span>{a.data.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     <nav class="pager" aria-label="More artworks">
       {prev ? <a href={`/art/${prev.id}/`}>← {prev.data.title}</a> : <span />}

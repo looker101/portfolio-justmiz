@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import site from '../data/site.json';
-import { paragraphs, urls } from '../lib/seo.js';
+import { linkify, paragraphs, urls } from '../lib/seo.js';
 import { imageSrc } from '../lib/images.js';
 
 const { personId } = urls(Astro.site);
@@ -21,7 +21,7 @@ const facts = site.aboutFacts ?? [];
   <article class="wrap about-page">
     <h1>{heading}</h1>
     {site.avatar && <img class="avatar" src={imageSrc(site.avatar)} alt={`${site.name}, avatar`} width="160" height="160" />}
-    <div class="prose">{text.map((p) => <p>{p}</p>)}</div>
+    <div class="prose">{text.map((p) => <p set:html={linkify(p)} />)}</div>
 
     {facts.length > 0 && (
       <section>
