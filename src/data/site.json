@@ -89,6 +89,7 @@
     "headingFont": "System",
     "bodyFont": "System",
     "heroImage": "",
+    "aboutImage": "/images/pink-glow-hair.webp",
     "gallerySize": "medium",
     "corners": "rounded",
     "sections": [

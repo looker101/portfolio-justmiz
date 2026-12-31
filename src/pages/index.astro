@@ -13,6 +13,11 @@ const heroImage = site.design?.heroImage ? encodeURI(imageSrc(site.design.heroIm
 const art = (await getCollection('art')).sort(byOrder);
 const featured = art.filter((a) => a.data.featured !== false);
 
+// About: with an image from the panel, the first sentence of the bio sits next to it
+const aboutImage = site.design?.aboutImage;
+const aboutAlt = art.find((a) => a.data.image === aboutImage)?.data.alt ?? `Artwork by ${site.name}`;
+const bioLead = site.bio.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? site.bio;
+
 // Structured data for the FAQ, only while the section is visible on the page
 const { abs } = urls(Astro.site);
 const faqVisible = sections.some((s) => s.id === 'faq') && site.faq?.length > 0;
@@ -89,6 +94,21 @@ const faq = {
             <p>{f.answer}</p>
           </article>
         ))}
+      </section>
+    );
+    if (section.id === 'about' && aboutImage) return (
+      <section id="about" class="about-art" aria-labelledby="about-title">
+        <ArtImage path={aboutImage} alt={aboutAlt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 760px) 100vw, 55vw" loading="lazy" />
+        <div class="wrap">
+          <div class="about-text">
+            <h2 id="about-title">{section.title}</h2>
+            <p class="about-lead">{bioLead}</p>
+            <p class="about-links">
+              <a class="btn" href="/about/">More about me</a>
+              {site.socials.map((s) => <a href={s.url} rel="noopener me">{s.label}</a>)}
+            </p>
+          </div>
+        </div>
       </section>
     );
     if (section.id === 'about') return (

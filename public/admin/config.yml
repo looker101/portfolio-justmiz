@@ -29,7 +29,7 @@ collections:
           - { name: name, label: Artist name, widget: string }
           - { name: heroTitle, label: Big title at the top of the page, widget: string, required: false }
           - { name: tagline, label: Tagline (under your name), widget: string }
-          - { name: bio, label: About me (short, on the home page), widget: text }
+          - { name: bio, label: About me (short, on the home page), widget: text, hint: With an About image only the first sentence is shown }
           - name: aboutTitle
             label: About page title
             widget: string
@@ -70,6 +70,7 @@ collections:
               - { name: headingFont, label: Titles font, widget: select, options: [System, Poppins, Nunito, Playfair Display, Caveat, Bebas Neue, Space Grotesk] }
               - { name: bodyFont, label: Text font, widget: select, options: [System, Poppins, Nunito, Playfair Display, Caveat, Bebas Neue, Space Grotesk] }
               - { name: heroImage, label: Big image behind your name (optional), widget: image, required: false }
+              - { name: aboutImage, label: Image next to About on the home page (optional), widget: image, required: false }
               - { name: gallerySize, label: Gallery image size, widget: select, options: [small, medium, large] }
               - { name: corners, label: Corners, widget: select, options: [square, rounded, very-rounded] }
               - name: sections
